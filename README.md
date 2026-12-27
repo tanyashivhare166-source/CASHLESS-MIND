@@ -1,20 +1,42 @@
 # Cashless Mind
 
-Independent student research prototype exploring Cash vs UPI spending using a simulated ₹200 canteen challenge. No real payments or bank details.
+**The ₹200 Canteen Challenge** — a student FinTech and behavioural research platform for exploring how hypothetical cash and UPI payments relate to spending choices.
 
-[Hosted demo](https://cashless-mind-lab.willedlapis128.chatgpt.site) (ChatGPT sign-in may be required).
+[Open the hosted website](https://cashless-mind-lab.willedlapis128.chatgpt.site) (private access; sign in with the owner's ChatGPT account).
 
-This repository contains the original Next.js/Supabase prototype, not the identical source of the hosted D1 deployment.
+## Features
+- Random server-side Cash/UPI assignment
+- Virtual canteen with ₹200 budget validation
+- Anonymous optional survey
+- Persistent research responses and group analytics
+- CSV export of aggregate data
+- Separate interactive Smart Budget Lab
+
+## Technology
+Next.js-compatible Vinext runtime, React 19, TypeScript, Tailwind CSS, Recharts, Zod, Drizzle ORM, Cloudflare D1 and Workers.
 
 ## Run locally
-1. Install Node.js 22 LTS or newer.
-2. Run `npm install`.
-3. Create a Supabase project and run `schema.sql` in its SQL editor.
-4. Copy `.env.example` to `.env.local` and configure the project URL, server-only service role key, and a long random researcher access key. Never commit these secrets.
-5. Run `npm run dev` and open http://localhost:3000.
+Requires Node.js 22.13+ and npm.
 
-## Research
-Anonymous responses, randomized payment instructions, optional survey, aggregate dashboard and separate budget lab. For authorized CSV exports, install pandas and scipy and run `python analysis/analyze.py responses.csv`. Delete raw research rows and exports after the workshop; share only group summaries.
+```bash
+git clone https://github.com/tanyashivhare166-source/CASHLESS-MIND.git
+cd CASHLESS-MIND
+npm run install:ci
+npm run build
+node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js d1 execute DB --local --config dist/server/wrangler.json --persist-to .wrangler/state --file drizzle/0000_opposite_pyro.sql
+npm start
+```
 
-## Limitations
-Browser randomization does not guarantee equal group sizes or prevent repeat participation. Researcher access uses a shared key, not Supabase Auth. Before public research deployment, add rate limiting, stronger authentication, server-side assignment and tests. The original prototype has not been independently build-tested. No affiliation with Paytm.
+Open the local URL printed by Wrangler. Apply the initial migration only once per local database. This repository includes the deployed application's source and migrations; the hosted project identity is intentionally omitted from the hosting manifest. Local and hosted databases are separate.
+
+## Structure
+- `app/`: frontend and study API
+- `db/`: database schema and access
+- `drizzle/`: database migration and metadata
+- `worker/`: Cloudflare Worker runtime
+- `components/`, `scripts/`, `lib/`: framework and UI support
+
+## Research and privacy
+All payments are hypothetical. No bank details, Paytm credentials, or real payments are collected. Only completed sessions count toward the dashboard. Random assignment does not guarantee equal group sizes or prevent repeat participation. Small samples and hypothetical choices cannot establish real-world spending effects. The budget lab does not record research data. Establish consent, retention and researcher access rules before making the hosted study public. Do not commit credentials, environment files, or real research data.
+
+Independent student project; not affiliated with Paytm.
